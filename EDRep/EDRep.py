@@ -322,15 +322,14 @@ def _computeUsum(Pv, X, Y):
         U.append(Pv[i]@U[-1])
 
 
-    # transpose contribution Ut
-    Pv = Pv[::-1]
-    Ut = [X.T@Pv[0]]
+    # transpose contribution Ut = X^T (Pv[0] + Pv[1]Pv[0] + ...), computed with Horner's scheme
+    Ut = X.T@Pv[-1]
 
-    for i in range(1, len(Pv)):
-        Ut.append(Ut[-1]@Pv[i])
+    for i in range(len(Pv)-2, -1, -1):
+        Ut = (Ut + X.T)@Pv[i]
 
     U = np.sum(U, axis = 0)/len(Pv)
-    Ut = np.sum(Ut, axis = 0)/len(Pv)
+    Ut = Ut/len(Pv)
 
     return U, Ut.T
 

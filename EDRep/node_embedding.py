@@ -32,11 +32,12 @@ def NodeEmbedding(A: csr_matrix, dim: int, n_epochs : int = 30, walk_length: int
     # create the probability matrix
     n = A.shape[0]
     d = A@np.ones(n)
+    d[d == 0] = 1   # isolated nodes: avoid division by zero (their row of P stays empty)
     D_1 = diags(d**(-1))
     P = D_1.dot(A)
  
     # Eder
     embedding = CreateEmbedding([P for i in range(walk_length)], dim = dim, n_epochs = n_epochs, 
-                        sum_partials = True, k = k, verbose = verbose, η = eta, sym = sym)
+                        sum_partials = True, k = k, verbose = verbose, eta = eta, sym = sym)
     
     return embedding

@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "EDRep"
-version = "0.1.2"
+version = "0.1.3"
 description = "Efficient distributed representations with linear-time Softmax normalization"
 readme = "README.md"
-license = { file = "LICENSE" }
+license = { file = "LICENCE" }
 authors = [{ name = "Lorenzo Dall'Amico, Enrico Maria Belliardo", email = "lorenzo.dallamico@isi.it" }]
 requires-python = ">=3.9"
 dynamic = ["dependencies"]
